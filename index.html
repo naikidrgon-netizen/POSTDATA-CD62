@@ -955,5 +955,13 @@
         selectTrack(0, false);
         bindHoverCursor();
     </script>
+    <script>
+const fotos = ['IMG_3228.jpeg', 'IMG_3283.jpeg', 'IMG_3211.jpeg'];
+document.querySelectorAll('.polaroid-stage img').forEach((img, i) => {
+    img.src = fotos[i];
+    img.className = 'absolute inset-0 w-full h-full object-cover';
+    img.draggable = false;
+});
+</script>
 </body>
 </html>
