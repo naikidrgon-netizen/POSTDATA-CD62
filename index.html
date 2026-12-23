@@ -1058,5 +1058,56 @@ rowsEl.addEventListener('click', (e) => {
     el('cab-saltar').onclick = entrar;
 })();
 </script>
+<script>
+(() => {
+    const boton = document.getElementById('cab-boton');
+    const tira = document.getElementById('cab-tira');
+    const cabina = document.getElementById('cabina');
+
+    boton.addEventListener('click', () => {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new Ctx();
+        ctx.resume();
+        const ruido = ctx.createBuffer(1, ctx.sampleRate * 0.12, ctx.sampleRate);
+        const datos = ruido.getChannelData(0);
+        for (let i = 0; i < datos.length; i++) {
+            datos[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / datos.length, 4);
+        }
+        [0, 0.7, 1.4].forEach(seg => {
+            const clic = ctx.createBufferSource();
+            clic.buffer = ruido;
+            clic.connect(ctx.destination);
+            clic.start(ctx.currentTime + seg);
+        });
+    });
+
+    let inicio = null, bajada = 0;
+    tira.style.touchAction = 'none';
+    tira.style.userSelect = 'none';
+    tira.querySelectorAll('img').forEach(img => img.draggable = false);
+
+    tira.addEventListener('pointerdown', e => {
+        if (!tira.classList.contains('lista')) return;
+        inicio = e.clientY;
+        bajada = 0;
+        tira.setPointerCapture(e.pointerId);
+        tira.style.transition = 'none';
+    });
+    tira.addEventListener('pointermove', e => {
+        if (inicio === null) return;
+        bajada = Math.max(0, e.clientY - inicio);
+        tira.style.transform = `translateY(${bajada}px) rotate(${Math.min(4, bajada / 30)}deg)`;
+    });
+    const soltar = () => {
+        if (inicio === null) return;
+        inicio = null;
+        tira.style.transition = '';
+        tira.style.transform = '';
+        if (bajada > 60 && !cabina.classList.contains('fuera')) tira.click();
+    };
+    tira.addEventListener('pointerup', soltar);
+    tira.addEventListener('pointercancel', soltar);
+})();
+</script>
 </body>
 </html>
