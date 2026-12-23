@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>POSTDATA: CD62 — Edición Especial para Matías</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Space Mono, Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        moss: '#6A6A53',
+                        olive: '#9B9879',
+                        eggshell: '#EDE7DB',
+                        mahogany: '#4D342D',
+                        linen: '#DDCCB7',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                        hand: ['"Caveat"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Lienzo principal: Papel editorial Egg Shell */
+        body {
+            background-color: #EDE7DB;
+            color: #4D342D;
+            font-family: 'Space Mono', monospace;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Textura sutil de grano de papel */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 90;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Cursor reactivo suave solo para pantallas con mouse */
+        #custom-cursor {
+            pointer-events: none;
+            position: fixed;
+            width: 28px;
+            height: 28px;
+            border: 1px solid rgba(77, 52, 45, 0.45);
+            border-radius: 9999px;
+            transform: translate(-50%, -50%);
+            transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+            z-index: 95;
+            display: none;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            #custom-cursor { display: block; }
+        }
+        #custom-cursor.active {
+            width: 56px;
+            height: 56px;
+            background-color: rgba(155, 152, 121, 0.18);
+            border-color: rgba(77, 52, 45, 0.7);
+        }
+
+        /* Encaje / Doily minimalista detrás del CD */
+        .doily-ring {
+            background-image:
+                radial-gradient(circle, transparent 64%, rgba(221, 204, 183, 0.75) 65%),
+                repeating-conic-gradient(from 0deg, rgba(221, 204, 183, 0.85) 0deg 6deg, transparent 6deg 12deg);
+            border: 1px dashed rgba(106, 106, 83, 0.35);
+        }
+
+        /* Superficie del CD holográfico cálido */
+        .cd-surface {
+            background: conic-gradient(
+                from 35deg,
+                #DDCCB7 0deg,
+                #EDE7DB 42deg,
+                #9B9879 88deg,
+                #EDE7DB 132deg,
+                #DDCCB7 180deg,
+                #6A6A53 230deg,
+                #EDE7DB 275deg,
+                #DDCCB7 320deg,
+                #DDCCB7 360deg
+            );
+            box-shadow:
+                0 28px 60px -18px rgba(77, 52, 45, 0.28),
+                inset 0 0 0 1px rgba(237, 231, 219, 0.9);
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Ondas de audio sutiles */
+        .wave-bar {
+            width: 2px;
+            background-color: #4D342D;
+            border-radius: 99px;
+            transition: height 0.2s ease;
+        }
+        .playing .wave-bar:nth-child(1) { animation: wave 0.9s ease-in-out infinite 0.1s; }
+        .playing .wave-bar:nth-child(2) { animation: wave 0.7s ease-in-out infinite 0.25s; }
+        .playing .wave-bar:nth-child(3) { animation: wave 1.0s ease-in-out infinite 0.05s; }
+        .playing .wave-bar:nth-child(4) { animation: wave 0.8s ease-in-out infinite 0.3s; }
+        .playing .wave-bar:nth-child(5) { animation: wave 1.1s ease-in-out infinite 0.15s; }
+
+        @keyframes wave {
+            0%, 100% { height: 4px; }
+            50% { height: 18px; }
+        }
+
+        /* Slider minimalista de línea fina */
+        input[type="range"].hairline-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"].hairline-slider::-webkit-slider-runnable-track {
+            height: 1px;
+            background: rgba(77, 52, 45, 0.3);
+        }
+        input[type="range"].hairline-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -5px;
+            background-color: #4D342D;
+            height: 11px;
+            width: 11px;
+            border-radius: 50%;
+            transition: transform 0.2s ease;
+        }
+        input[type="range"].hairline-slider:hover::-webkit-slider-thumb {
+            transform: scale(1.25);
+        }
+
+        /* Polaroid Flip 3D y arrastre suave */
+        .polaroid-stage {
+            perspective: 1200px;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .polaroid-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .polaroid-stage.flipped .polaroid-inner {
+            transform: rotateY(180deg);
+        }
+        .polaroid-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background-color: #F3EFE6;
+            box-shadow: 0 22px 45px -16px rgba(77, 52, 45, 0.28);
+        }
+        .polaroid-back {
+            transform: rotateY(180deg);
+            background-color: #EAE1D2;
+        }
+
+        /* Despliegue suave de notas en el tracklist */
+        .track-note {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, margin 0.35s ease;
+        }
+        .track-row.expanded .track-note {
+            max-height: 100px;
+            opacity: 1;
+            margin-top: 0.5rem;
+        }
+
+        /* Sello de cera */
+        .wax-seal {
+            background: radial-gradient(circle at 35% 30%, #6A483E 0%, #4D342D 65%, #37231E 100%);
+            box-shadow:
+                0 12px 24px -6px rgba(77, 52, 45, 0.45),
+                inset 0 2px 6px rgba(237, 231, 219, 0.22),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.35);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+        .wax-seal:hover {
+            transform: scale(1.06);
+        }
+        .wax-seal:active {
+            transform: scale(0.95);
+        }
+
+        /* Animación de destellos sutiles al abrir la carta */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #9B9879;
+            animation: sparklePop 1.1s ease-out forwards;
+        }
+        @keyframes sparklePop {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+        }
+
+        /* Navegación pill flotante */
+        .floating-pill {
+            background: rgba(237, 231, 219, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 12px 32px -10px rgba(77, 52, 45, 0.2);
+            border: 1px solid rgba(77, 52, 45, 0.12);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-olive/40 selection:text-mahogany pb-28">
+
+    <!-- Cursor reactivo suave (solo desktop) -->
+    <div id="custom-cursor"></div>
+
+    <!-- Encabezado editorial mínimo directamente sobre el lienzo -->
+    <header class="w-full max-w-5xl mx-auto px-6 pt-7 pb-4 flex items-center justify-between text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-moss">
+        <span>CD62 / ARCHIVO QR</span>
+        <span class="hidden sm:inline italic font-serif normal-case text-sm tracking-normal text-mahogany/70">edición especial para Matías</span>
+        <span id="header-track-indicator">01 / 22</span>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6">
+
+        <!-- 1. HERO & CD INTERACTIVO (Arrastrable / Giratorio) -->
+        <section id="inicio" class="min-h-[82vh] flex flex-col items-center justify-center relative py-8 sm:py-12">
+
+            <!-- Tipografía editorial grande sobrepuesta al fondo -->
+            <div class="text-center relative z-20 pointer-events-none select-none mb-2 sm:mb-0">
+                <p class="text-[10px] sm:text-xs uppercase tracking-[0.35em] text-moss mb-2">
+                    por eso me gusta hablar de ti.
+                </p>
+                <h1 class="font-serif italic font-light text-5xl sm:text-7xl md:text-8xl text-mahogany tracking-tight leading-[0.92]">
+                    Postdata: <span class="not-italic font-normal tracking-wider">CD62</span>
+                </h1>
+            </div>
+
+            <!-- Disco CD interactivo centrado directamente sobre el fondo -->
+            <div class="relative flex items-center justify-center my-6 sm:-mt-6 z-10">
+                <!-- Halo / encaje minimalista -->
+                <div class="w-[300px] h-[300px] sm:w-[370px] sm:h-[370px] rounded-full doily-ring opacity-75 pointer-events-none"></div>
+
+                <!-- Disco giratorio (arrastrable manualmente) -->
+                <div id="interactive-cd" class="cd-surface absolute w-[258px] h-[258px] sm:w-[318px] sm:h-[318px] rounded-full flex items-center justify-center cursor-grab active:cursor-grabbing interactive-hover" aria-label="Disco interactivo Postdata CD62">
+                    <!-- Surcos finos -->
+                    <div class="absolute inset-4 rounded-full border border-mahogany/10 pointer-events-none"></div>
+                    <div class="absolute inset-9 rounded-full border border-eggshell/60 pointer-events-none"></div>
+                    <div class="absolute inset-16 rounded-full border border-mahogany/5 pointer-events-none"></div>
+
+                    <!-- Etiqueta central clicable para Play/Pause -->
+                    <button id="cd-center-btn" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-eggshell/95 border border-mahogany/20 flex flex-col items-center justify-center text-center shadow-inner transition-transform duration-300 hover:scale-105 interactive-hover" title="Toca para reproducir o pausar">
+                        <span class="font-serif italic font-semibold text-xl sm:text-2xl text-mahogany leading-none">CD62</span>
+                        <span id="cd-center-label" class="text-[9px] uppercase tracking-[0.22em] text-moss mt-1">Play</span>
+                        <div class="w-5 h-5 rounded-full bg-linen border border-mahogany/30 mt-2"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Frase manuscrita y controles mínimos del CD -->
+            <div class="text-center max-w-md mx-auto z-20 mt-2">
+                <p class="font-hand text-2xl sm:text-3xl text-mahogany/90 leading-snug -rotate-1 mb-5">
+                    “¿Hasta dónde te quiero?, siempre me has preguntado.”
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.22em] text-moss">
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-olive"></span>
+                        Arrastra el disco para girarlo
+                    </span>
+                    <button id="speed-toggle-btn" class="border-b border-moss/40 hover:text-mahogany hover:border-mahogany transition-colors pb-0.5 interactive-hover">
+                        Velocidad: <strong id="speed-label">1.0×</strong>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. REPRODUCTOR MINIMALISTA & TRACKLIST EDITORIAL (19 CANCIONES) -->
+        <section id="tracklist" class="py-16 sm:py-24 scroll-mt-10 border-t border-mahogany/15">
+
+            <!-- Cabecera del reproductor activo directamente sobre el papel -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end pb-10 border-b border-mahogany/15">
+                <div class="md:col-span-7">
+                    <div class="flex items-center gap-3 mb-3">
+                        <!-- Visualizador de ondas minimalista -->
+                        <div id="wave-visualizer" class="flex items-end gap-[3px] h-5">
+                            <span class="wave-bar h-1"></span>
+                            <span class="wave-bar h-2"></span>
+                            <span class="wave-bar h-1.5"></span>
+                            <span class="wave-bar h-2.5"></span>
+                            <span class="wave-bar h-1"></span>
+                        </div>
+                        <span id="player-state-text" class="text-[10px] uppercase tracking-[0.25em] text-moss">En pausa · Pista 01</span>
+                    </div>
+
+                    <h2 id="active-title" class="font-serif italic text-3xl sm:text-5xl text-mahogany leading-tight">
+                        INTRO
+                    </h2>
+                    <p id="active-artist" class="text-xs uppercase tracking-[0.2em] text-moss mt-2">
+                        Lado A · Por eso me gusta hablar de ti
+                    </p>
+                    <p id="active-note" class="font-hand text-2xl sm:text-3xl text-mahogany/85 mt-3 leading-snug">
+                        “Sintoniza esta frecuencia, porque cada canción me recuerda a ti.”
+                    </p>
+                </div>
+
+                <!-- Controles limpios sin cajas -->
+                <div class="md:col-span-5 flex flex-col gap-4">
+                    <div>
+                        <input id="progress-slider" type="range" min="0" max="105" value="0" class="w-full hairline-slider interactive-hover">
+                        <div class="flex justify-between text-[11px] text-moss mt-1.5 font-mono">
+                            <span id="time-current">0:00</span>
+                            <span id="time-total">1:45</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-1">
+                        <button id="btn-shuffle" class="text-[10px] uppercase tracking-widest text-moss/70 hover:text-mahogany transition-colors interactive-hover">
+                            Shuffle
+                        </button>
+
+                        <div class="flex items-center gap-6 text-mahogany">
+                            <button id="btn-prev" class="hover:text-moss transition-colors interactive-hover" aria-label="Anterior">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                            </button>
+                            <button id="btn-play" class="w-12 h-12 rounded-full bg-mahogany text-eggshell flex items-center justify-center hover:bg-moss transition-transform active:scale-95 interactive-hover" aria-label="Reproducir o Pausar">
+                                <svg id="icon-play" class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                <svg id="icon-pause" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            </button>
+                            <button id="btn-next" class="hover:text-moss transition-colors interactive-hover" aria-label="Siguiente">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                            </button>
+                        </div>
+
+                        <button id="btn-sound-fx" class="text-[10px] uppercase tracking-widest text-moss/70 hover:text-mahogany transition-colors interactive-hover" title="Activa un tono ambiental sutil de vinilo">
+                            Vinilo: <span id="vinyl-fx-status">OFF</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtros por estado de ánimo / lado del CD -->
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-3 py-6 text-[11px] uppercase tracking-[0.2em]">
+                <span class="text-olive mr-1">Filtrar:</span>
+                <button data-filter="all" class="filter-btn text-mahogany border-b border-mahogany pb-0.5 transition-all interactive-hover">Todas (22)</button>
+                <button data-filter="ladoA" class="filter-btn text-moss/70 hover:text-mahogany pb-0.5 transition-all interactive-hover">Lado A: Por eso me gusta hablar de ti (01–11)</button>
+                <button data-filter="la62" class="filter-btn text-moss/70 hover:text-mahogany pb-0.5 transition-all interactive-hover">Interludio la 62 (12–16)</button>
+                <button data-filter="ladoB" class="filter-btn text-moss/70 hover:text-mahogany pb-0.5 transition-all interactive-hover">Lado B: Crush (17–22)</button>
+            </div>
+
+            <!-- Lista editorial limpia (solo líneas finas divisorias) -->
+            <div id="tracklist-rows" class="divide-y divide-mahogany/10">
+                <!-- Generado dinámicamente con las 19 canciones -->
+            </div>
+        </section>
+
+        <!-- 3. POLAROIDS INTERACTIVAS (Apiladas / Arrastrables / Flip 3D) -->
+        <section id="polaroids" class="py-16 sm:py-24 scroll-mt-10 border-t border-mahogany/15">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.3em] text-moss mb-2">mesa de recuerdos</p>
+                    <h2 class="font-serif italic text-4xl sm:text-5xl text-mahogany leading-none">En la Foto</h2>
+                </div>
+                <p class="text-[11px] text-moss max-w-xs leading-relaxed">
+                    Arrastra las Polaroids sobre la mesa para moverlas o <strong class="text-mahogany">tócalas para voltearlas</strong> y leer el reverso escrito a mano.
+                </p>
+            </div>
+
+            <!-- Mesa abierta sin marco rígido -->
+            <div id="polaroid-table" class="relative w-full min-h-[460px] sm:min-h-[420px] flex items-center justify-center overflow-visible">
+
+                <!-- Polaroid 1: Niño pequeño / ¿Te imaginas sí? -->
+                <div class="polaroid-stage interactive-hover absolute w-[235px] sm:w-[255px] h-[300px] sm:h-[325px] cursor-grab active:cursor-grabbing"
+                     data-rot="-7" data-x="-170" data-y="-10" style="z-index: 1;">
+                    <div class="polaroid-inner">
+                        <!-- Frente -->
+                        <div class="polaroid-face p-3 pb-10 flex flex-col">
+                            <div class="flex-1 bg-moss/25 overflow-hidden relative flex items-center justify-center">
+                                <img src="GEM_PHOTO_E86B64D3-D3E9-4A48-9EA4-828B9D8F5254_L0_001_1AAB20F4-C795-4FD0-B209-9474C9289882_IMG_3227.jpeg" alt="¿Te imaginas sí?" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/240x260/6A6A53/EDE7DB?text=Foto+1';">
+                            </div>
+                            <div class="flex justify-between items-baseline pt-2.5 px-1">
+                                <span class="font-hand text-2xl text-mahogany leading-none">¿Te imaginas sí?</span>
+                                <span class="text-[9px] text-moss">35mm</span>
+                            </div>
+                        </div>
+                        <!-- Reverso -->
+                        <div class="polaroid-face polaroid-back p-5 flex flex-col justify-between">
+                            <span class="text-[9px] uppercase tracking-[0.25em] text-moss">Reverso · 01</span>
+                            <p class="font-hand text-[20px] sm:text-[22px] text-mahogany leading-snug">
+                                “Nuestras versiones pequeñas se hubieran conocido y ya hubiéramos compartido juntos cada primer momento genuino, Bueno, nunca es tarde para empezar de nuevo y llenar cada herida con un nuevo recuerdo”
+                            </p>
+                            <span class="text-[9px] text-olive text-right">toca para volver</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Polaroid 2: Cámara / Cámara lenta (Al frente al cargar) -->
+                <div class="polaroid-stage interactive-hover absolute w-[245px] sm:w-[265px] h-[310px] sm:h-[335px] cursor-grab active:cursor-grabbing"
+                     data-rot="3" data-x="0" data-y="18" style="z-index: 3;">
+                    <div class="polaroid-inner">
+                        <!-- Frente -->
+                        <div class="polaroid-face p-3 pb-10 flex flex-col">
+                            <div class="flex-1 bg-mahogany/20 overflow-hidden relative flex items-center justify-center">
+                                <img src="GEM_PHOTO_964A0F94-E138-43EB-914C-3D9DC08873DD_L0_001_F0A211F3-B853-4AAD-84BE-4F2CC65A87A7_IMG_3271.heic" alt="Cámara lenta" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/240x260/4D342D/EDE7DB?text=Foto+2';">
+                            </div>
+                            <div class="flex justify-between items-baseline pt-2.5 px-1">
+                                <span class="font-hand text-2xl text-mahogany leading-none">Cámara lenta</span>
+                                <span class="text-[9px] text-moss">CD62</span>
+                            </div>
+                        </div>
+                        <!-- Reverso -->
+                        <div class="polaroid-face polaroid-back p-6 flex flex-col justify-between">
+                            <span class="text-[9px] uppercase tracking-[0.25em] text-moss">Reverso · 02</span>
+                            <p class="font-hand text-2xl sm:text-[24px] text-mahogany leading-snug">
+                                “Detrás de tus brillantes ojos siempre veo esa figura adolescente que rejuvenece mi alma y me hace permanecer en el tiempo”
+                            </p>
+                            <span class="text-[9px] text-olive text-right">toca para volver</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Polaroid 3: En el pasto / devorame -->
+                <div class="polaroid-stage interactive-hover absolute w-[235px] sm:w-[255px] h-[300px] sm:h-[325px] cursor-grab active:cursor-grabbing"
+                     data-rot="8" data-x="170" data-y="-12" style="z-index: 2;">
+                    <div class="polaroid-inner">
+                        <!-- Frente -->
+                        <div class="polaroid-face p-3 pb-10 flex flex-col">
+                            <div class="flex-1 bg-olive/30 overflow-hidden relative flex items-center justify-center">
+                                <img src="GEM_PHOTO_5282FBF2-2135-4809-98CA-3CB9E1296344_L0_001_5EFF2C3A-D1DC-4644-B97F-26DCE585B87C_5770d95f-dc19-4b66-bbf2-1a6b52468ce4.jpeg" alt="devorame" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/240x260/9B9879/EDE7DB?text=Foto+3';">
+                            </div>
+                            <div class="flex justify-between items-baseline pt-2.5 px-1">
+                                <span class="font-hand text-2xl text-mahogany leading-none">devorame</span>
+                                <span class="text-[9px] text-moss">KODAK</span>
+                            </div>
+                        </div>
+                        <!-- Reverso -->
+                        <div class="polaroid-face polaroid-back p-6 flex flex-col justify-between">
+                            <span class="text-[9px] uppercase tracking-[0.25em] text-moss">Reverso · 03</span>
+                            <p class="font-hand text-2xl sm:text-[24px] text-mahogany leading-snug">
+                                “Las flores que me das no mueren, se alimentan del calor de tus palabras y me echan raíces bajo las costillas.”
+                            </p>
+                            <span class="text-[9px] text-olive text-right">toca para volver</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. CARTA SECRETA CON SELLO DE CERA Y EFECTO ESCRITURA -->
+        <section id="postdata" class="py-16 sm:py-24 scroll-mt-10 border-t border-mahogany/15 text-center relative">
+            <p class="text-[10px] uppercase tracking-[0.35em] text-moss mb-3">hay algo que me faltó decirte</p>
+            <h2 class="font-serif italic text-4xl sm:text-6xl text-mahogany mb-8">Postdata</h2>
+
+            <!-- Estado bloqueado con sello de cera -->
+            <div id="letter-lock" class="flex flex-col items-center justify-center py-6">
+                <button id="wax-seal-btn" class="wax-seal w-24 h-24 rounded-full flex items-center justify-center text-eggshell font-serif italic text-2xl tracking-wider relative interactive-hover" aria-label="Romper el sello de cera para leer la carta">
+                    <span>62</span>
+                </button>
+                <p class="text-[11px] uppercase tracking-[0.25em] text-moss mt-6">
+                    toca el sello de cera para desbloquear la postdata
+                </p>
+            </div>
+
+            <!-- Carta revelada directamente sobre el lienzo (sin bordes rígidos) -->
+            <div id="letter-reveal" class="hidden max-w-2xl mx-auto text-left pt-4">
+                <p class="font-hand text-3xl sm:text-4xl text-mahogany mb-6">Querido Matías,</p>
+                <div id="typewriter-body" class="font-serif text-xl sm:text-2xl text-mahogany/90 leading-relaxed space-y-5 min-h-[180px]"></div>
+                <div id="letter-signature" class="opacity-0 transition-opacity duration-1000 mt-10 pt-5 border-t border-mahogany/15 flex items-baseline justify-between">
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-moss">PD: te elegiría en cada vida.</span>
+                    <span class="font-hand text-3xl text-mahogany">— Con todo mi amor</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Navegación inferior flotante minimalista (Pill translúcida) -->
+    <nav class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 floating-pill rounded-full px-5 sm:px-7 py-2.5 flex items-center gap-5 sm:gap-7 text-[10px] uppercase tracking-[0.2em] text-mahogany">
+        <a href="#inicio" class="hover:text-moss transition-colors interactive-hover">Inicio</a>
+        <a href="#tracklist" class="hover:text-moss transition-colors interactive-hover">Tracklist</a>
+        <a href="#polaroids" class="hover:text-moss transition-colors interactive-hover">Polaroids</a>
+        <a href="#postdata" class="hover:text-moss transition-colors interactive-hover">Postdata</a>
+    </nav>
+
+    <script>
+        /* =========================================================
+         * 1. DATOS: 22 CANCIONES (Renumeradas y divididas por lado)
+         *    Pega tus enlaces directos .mp3 en la propiedad src: ""
+         * ========================================================= */
+        const tracks = [
+            // Lado A: Por eso me gusta hablar de ti (01 - 11)
+            { num: "01", title: "INTRO", artist: "Lado A · Por eso me gusta hablar de ti", duration: "1:45", sec: 105, mood: "ladoA", note: "Sintoniza esta frecuencia, porque cada canción me recuerda a ti.", src: "" },
+            { num: "02", title: "INAROW62.", artist: "Lado A · Por eso me gusta hablar de ti", duration: "3:18", sec: 198, mood: "ladoA", note: "Para escucharse con el volumen alto cuando me extrañes.", src: "" },
+            { num: "03", title: "NADIE TEKITA.", artist: "Lado A · Por eso me gusta hablar de ti", duration: "2:54", sec: 174, mood: "ladoA", note: "Literalmente mi tema favorito cuando pienso en nosotros.", src: "" },
+            { num: "04", title: "PENSANDO EN TU C", artist: "Lado A · Por eso me gusta hablar de ti", duration: "3:12", sec: 192, mood: "ladoA", note: "Guardando tus sonrisas como si fueran Polaroids.", src: "" },
+            { num: "05", title: "COMING UP ROSES.", artist: "Lado A · Por eso me gusta hablar de ti", duration: "3:05", sec: 185, mood: "ladoA", note: "Todo florece más bonito cuando estás cerca.", src: "" },
+            { num: "06", title: "AY NO PUEDO.", artist: "Lado A · Por eso me gusta hablar de ti", duration: "3:40", sec: 220, mood: "ladoA", note: "Cuando el tiempo vuela demasiado rápido contigo.", src: "" },
+            { num: "07", title: "309.", artist: "Lado A · Por eso me gusta hablar de ti", duration: "3:22", sec: 202, mood: "ladoA", note: "Cualquier lugar se siente casa si estás ahí.", src: "" },
+            { num: "08", title: "I WONDER.", artist: "Lado A · Por eso me gusta hablar de ti", duration: "4:03", sec: 243, mood: "ladoA", note: "Eres mi persona favorita en cualquier época.", src: "" },
+            { num: "09", title: "GATILLERA", artist: "Lado A · Por eso me gusta hablar de ti", duration: "3:09", sec: 189, mood: "ladoA", note: "Un golpe directo al pecho cada vez que suena.", src: "" },
+            { num: "10", title: "LITTLE BY LITTLE", artist: "Lado A · Por eso me gusta hablar de ti", duration: "3:36", sec: 216, mood: "ladoA", note: "Construyendo lo nuestro paso a paso, sin prisa.", src: "" },
+            { num: "11", title: "SUNDAY MORNING.", artist: "Lado A · Por eso me gusta hablar de ti", duration: "3:58", sec: 238, mood: "ladoA", note: "Para las mañanas lentas donde solo quiero estar contigo.", src: "" },
+
+            // Interludio la 62 (12 - 16)
+            { num: "12", title: "<3.", artist: "Interludio la 62", duration: "2:48", sec: 168, mood: "la62", note: "Un respiro mínimo antes de seguir girando.", src: "" },
+            { num: "13", title: "PINK + WHITE.", artist: "Interludio la 62", duration: "3:04", sec: 184, mood: "la62", note: "Los colores que me recuerda estar a tu lado.", src: "" },
+            { num: "14", title: "PERDÁMONOS…", artist: "Interludio la 62", duration: "3:15", sec: 195, mood: "la62", note: "Perdernos un rato entre notas y silencios.", src: "" },
+            { num: "15", title: "GHOST IN THE SHELL.", artist: "Interludio la 62", duration: "3:28", sec: 208, mood: "la62", note: "La atmósfera previa a entrar al Lado B.", src: "" },
+            { num: "16", title: "HONEYBEE.", artist: "Interludio la 62", duration: "3:14", sec: 194, mood: "la62", note: "Dulzura en medio del disco antes del cierre.", src: "" },
+
+            // Lado B: Crush (17 - 22)
+            { num: "17", title: "HEAVEN.", artist: "Lado B · Crush", duration: "3:44", sec: 224, mood: "ladoB", note: "Luces bajas, tus manos y este disco girando.", src: "" },
+            { num: "18", title: "¿HASTA DÓNDE TE QUIERO?", artist: "Lado B · Crush", duration: "3:52", sec: 232, mood: "ladoB", note: "Siempre me lo preguntas y aquí está la respuesta.", src: "" },
+            { num: "19", title: "CINNAMON GIRL.", artist: "Lado B · Crush", duration: "4:58", sec: 298, mood: "ladoB", note: "Nostalgia cálida en cada acorde.", src: "" },
+            { num: "20", title: "CRUSH.", artist: "Lado B · Crush", duration: "3:06", sec: 186, mood: "ladoB", note: "Me enamoro de ti otra vez como si fuera el primer día.", src: "" },
+            { num: "21", title: "WE FT. CEELO GREEN.", artist: "Lado B · Crush", duration: "4:16", sec: 256, mood: "ladoB", note: "Cierre luminoso para el final del recorrido.", src: "" },
+            { num: "22", title: "OUTRO.", artist: "Lado B · Crush", duration: "2:15", sec: 135, mood: "ladoB", note: "Gracias por escuchar hasta el final. Te amo, Matías.", src: "" }
+        ];
+
+        /* =========================================================
+         * 2. CURSOR REACTIVO SUAVE
+         * ========================================================= */
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = `${e.clientX}px`;
+            cursor.style.top = `${e.clientY}px`;
+        });
+        function bindHoverCursor() {
+            document.querySelectorAll('.interactive-hover').forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+            });
+        }
+
+        /* =========================================================
+         * 3. CD INTERACTIVO (Arrastrar para girar + Play/Pause)
+         * ========================================================= */
+        const cdEl = document.getElementById('interactive-cd');
+        const cdCenterBtn = document.getElementById('cd-center-btn');
+        const cdCenterLabel = document.getElementById('cd-center-label');
+        const speedToggleBtn = document.getElementById('speed-toggle-btn');
+        const speedLabel = document.getElementById('speed-label');
+
+        let cdRotation = 0;
+        let isDraggingCD = false;
+        let startPointerAngle = 0;
+        let startCDRotation = 0;
+        let playbackSpeed = 1;
+        const speedOptions = [0.6, 1.0, 1.8];
+        let speedIdx = 1;
+
+        function getAngle(x, y, rect) {
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            return Math.atan2(y - cy, x - cx) * (180 / Math.PI);
+        }
+
+        cdEl.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('#cd-center-btn')) return;
+            isDraggingCD = true;
+            const rect = cdEl.getBoundingClientRect();
+            startPointerAngle = getAngle(e.clientX, e.clientY, rect);
+            startCDRotation = cdRotation;
+            cdEl.setPointerCapture(e.pointerId);
+        });
+
+        cdEl.addEventListener('pointermove', (e) => {
+            if (!isDraggingCD) return;
+            const rect = cdEl.getBoundingClientRect();
+            const currentAngle = getAngle(e.clientX, e.clientY, rect);
+            cdRotation = startCDRotation + (currentAngle - startPointerAngle);
+            cdEl.style.transform = `rotate(${cdRotation}deg)`;
+        });
+
+        cdEl.addEventListener('pointerup', () => { isDraggingCD = false; });
+        cdEl.addEventListener('pointercancel', () => { isDraggingCD = false; });
+
+        // Loop suave de rotación del CD cuando está reproduciendo
+        function animateCD() {
+            if (isPlaying && !isDraggingCD) {
+                cdRotation = (cdRotation + 0.55 * playbackSpeed) % 360;
+                cdEl.style.transform = `rotate(${cdRotation}deg)`;
+            }
+            requestAnimationFrame(animateCD);
+        }
+        requestAnimationFrame(animateCD);
+
+        speedToggleBtn.addEventListener('click', () => {
+            speedIdx = (speedIdx + 1) % speedOptions.length;
+            playbackSpeed = speedOptions[speedIdx];
+            speedLabel.textContent = `${playbackSpeed.toFixed(1)}×`;
+        });
+
+        /* =========================================================
+         * 4. AUDIO SUTIL AMBIENTAL (Web Audio API - Opcional)
+         * ========================================================= */
+        let audioCtx = null;
+        let vinylGain = null;
+        let vinylFxOn = false;
+        const btnSoundFx = document.getElementById('btn-sound-fx');
+        const vinylFxStatus = document.getElementById('vinyl-fx-status');
+
+        function toggleVinylSound(forceState = null) {
+            const target = forceState !== null ? forceState : !vinylFxOn;
+            vinylFxOn = target;
+            vinylFxStatus.textContent = vinylFxOn ? 'ON' : 'OFF';
+
+            if (vinylFxOn) {
+                try {
+                    if (!audioCtx) {
+                        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                        const bufferSize = 2 * audioCtx.sampleRate;
+                        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                        const output = noiseBuffer.getChannelData(0);
+                        for (let i = 0; i < bufferSize; i++) {
+                            // Crepitación muy suave estilo vinilo
+                            output[i] = Math.random() > 0.9985 ? (Math.random() * 0.25 - 0.125) : (Math.random() * 0.004 - 0.002);
+                        }
+                        const whiteNoise = audioCtx.createBufferSource();
+                        whiteNoise.buffer = noiseBuffer;
+                        whiteNoise.loop = true;
+
+                        const filter = audioCtx.createBiquadFilter();
+                        filter.type = 'lowpass';
+                        filter.frequency.value = 1400;
+
+                        vinylGain = audioCtx.createGain();
+                        vinylGain.gain.value = 0.35;
+
+                        whiteNoise.connect(filter);
+                        filter.connect(vinylGain);
+                        vinylGain.connect(audioCtx.destination);
+                        whiteNoise.start(0);
+                    }
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                } catch (err) {
+                    vinylFxOn = false;
+                    vinylFxStatus.textContent = 'OFF';
+                }
+            } else if (audioCtx && audioCtx.state === 'running') {
+                audioCtx.suspend();
+            }
+        }
+        btnSoundFx.addEventListener('click', () => toggleVinylSound());
+
+        /* =========================================================
+         * 5. REPRODUCTOR Y TRACKLIST CON FILTRO
+         * ========================================================= */
+        let currentIndex = 0;
+        let isPlaying = false;
+        let isShuffle = false;
+        let currentFilter = 'all';
+        let currentSec = 0;
+        let timer = null;
+
+        const rowsEl = document.getElementById('tracklist-rows');
+        const activeTitleEl = document.getElementById('active-title');
+        const activeArtistEl = document.getElementById('active-artist');
+        const activeNoteEl = document.getElementById('active-note');
+        const headerIndicatorEl = document.getElementById('header-track-indicator');
+        const playerStateTextEl = document.getElementById('player-state-text');
+        const waveVisualizer = document.getElementById('wave-visualizer');
+        const progressSlider = document.getElementById('progress-slider');
+        const timeCurrentEl = document.getElementById('time-current');
+        const timeTotalEl = document.getElementById('time-total');
+        const btnPlay = document.getElementById('btn-play');
+        const iconPlay = document.getElementById('icon-play');
+        const iconPause = document.getElementById('icon-pause');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnShuffle = document.getElementById('btn-shuffle');
+
+        function formatSec(s) {
+            const m = Math.floor(s / 60);
+            const rem = Math.floor(s % 60);
+            return `${m}:${rem < 10 ? '0' : ''}${rem}`;
+        }
+
+        function renderTracks() {
+            rowsEl.innerHTML = '';
+            const filtered = tracks
+                .map((t, idx) => ({ ...t, idx }))
+                .filter(t => currentFilter === 'all' || t.mood === currentFilter);
+
+            filtered.forEach(track => {
+                const isActive = track.idx === currentIndex;
+                const row = document.createElement('div');
+                row.className = `track-row py-4 transition-colors cursor-pointer interactive-hover ${isActive ? 'expanded' : 'hover:bg-linen/30'}`;
+                row.innerHTML = `
+                    <div class="flex items-baseline justify-between gap-4">
+                        <div class="flex items-baseline gap-4 min-w-0">
+                            <span class="font-mono text-xs ${isActive ? 'text-mahogany font-bold' : 'text-olive'} w-6 shrink-0">
+                                ${isActive && isPlaying ? '♪' : track.num}
+                            </span>
+                            <div class="min-w-0">
+                                <h3 class="font-serif ${isActive ? 'italic font-semibold text-2xl sm:text-3xl text-mahogany' : 'text-xl sm:text-2xl text-mahogany/85'} leading-tight truncate">
+                                    ${track.title}
+                                </h3>
+                                <p class="text-[10px] uppercase tracking-[0.18em] text-moss mt-0.5 truncate">
+                                    ${track.artist}
+                                </p>
+                            </div>
+                        </div>
+                        <span class="font-mono text-xs text-moss shrink-0">${track.duration}</span>
+                    </div>
+                    <div class="track-note pl-10">
+                        <p class="font-hand text-2xl text-mahogany/80 leading-snug">“${track.note}”</p>
+                    </div>
+                `;
+                row.addEventListener('click', () => selectTrack(track.idx, true));
+                rowsEl.appendChild(row);
+            });
+            bindHoverCursor();
+        }
+
+        function selectTrack(idx, autoPlay = false) {
+            currentIndex = idx;
+            currentSec = 0;
+            const t = tracks[idx];
+            activeTitleEl.textContent = t.title;
+            activeArtistEl.textContent = t.artist;
+            activeNoteEl.textContent = `“${t.note}”`;
+            headerIndicatorEl.textContent = `${t.num} / 22`;
+            timeCurrentEl.textContent = '0:00';
+            timeTotalEl.textContent = t.duration;
+            progressSlider.max = t.sec;
+            progressSlider.value = 0;
+            playerStateTextEl.textContent = `${isPlaying || autoPlay ? 'Reproduciendo' : 'En pausa'} · Pista ${t.num}`;
+
+            if (autoPlay) setPlaying(true);
+            else renderTracks();
+        }
+
+        function setPlaying(state) {
+            isPlaying = state;
+            const t = tracks[currentIndex];
+            if (isPlaying) {
+                iconPlay.classList.add('hidden');
+                iconPause.classList.remove('hidden');
+                cdCenterLabel.textContent = 'Pause';
+                waveVisualizer.classList.add('playing');
+                playerStateTextEl.textContent = `Reproduciendo · Pista ${t.num}`;
+                clearInterval(timer);
+                timer = setInterval(() => {
+                    if (currentSec < t.sec) {
+                        currentSec++;
+                        progressSlider.value = currentSec;
+                        timeCurrentEl.textContent = formatSec(currentSec);
+                    } else {
+                        nextTrack();
+                    }
+                }, 1000 / playbackSpeed);
+            } else {
+                iconPlay.classList.remove('hidden');
+                iconPause.classList.add('hidden');
+                cdCenterLabel.textContent = 'Play';
+                waveVisualizer.classList.remove('playing');
+                playerStateTextEl.textContent = `En pausa · Pista ${t.num}`;
+                clearInterval(timer);
+            }
+            renderTracks();
+        }
+
+        function nextTrack() {
+            let next = isShuffle
+                ? Math.floor(Math.random() * tracks.length)
+                : (currentIndex + 1) % tracks.length;
+            if (isShuffle && next === currentIndex) next = (next + 1) % tracks.length;
+            selectTrack(next, isPlaying);
+        }
+
+        function prevTrack() {
+            if (currentSec > 3) {
+                currentSec = 0;
+                progressSlider.value = 0;
+                timeCurrentEl.textContent = '0:00';
+            } else {
+                selectTrack((currentIndex - 1 + tracks.length) % tracks.length, isPlaying);
+            }
+        }
+
+        btnPlay.addEventListener('click', () => setPlaying(!isPlaying));
+        cdCenterBtn.addEventListener('click', () => setPlaying(!isPlaying));
+        btnNext.addEventListener('click', nextTrack);
+        btnPrev.addEventListener('click', prevTrack);
+        btnShuffle.addEventListener('click', () => {
+            isShuffle = !isShuffle;
+            btnShuffle.classList.toggle('text-mahogany', isShuffle);
+            btnShuffle.classList.toggle('border-b', isShuffle);
+            btnShuffle.classList.toggle('border-mahogany', isShuffle);
+        });
+        progressSlider.addEventListener('input', (e) => {
+            currentSec = Number(e.target.value);
+            timeCurrentEl.textContent = formatSec(currentSec);
+        });
+
+        // Filtros
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.dataset.filter;
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('text-mahogany', 'border-b', 'border-mahogany');
+                    b.classList.add('text-moss/70');
+                });
+                btn.classList.add('text-mahogany', 'border-b', 'border-mahogany');
+                btn.classList.remove('text-moss/70');
+                renderTracks();
+            });
+        });
+
+        /* =========================================================
+         * 6. POLAROIDS INTERACTIVAS (Traer al frente, arrastrar y flip 3D)
+         * ========================================================= */
+        let topZ = 10;
+        const polaroids = document.querySelectorAll('.polaroid-stage');
+
+        function applyPolaroidTransform(el) {
+            const x = Number(el.dataset.x || 0);
+            const y = Number(el.dataset.y || 0);
+            const rot = Number(el.dataset.rot || 0);
+            // Adaptar offset en pantallas pequeñas
+            const scaleX = window.innerWidth < 640 ? 0.32 : 1;
+            el.style.transform = `translate(${x * scaleX}px, ${y}px) rotate(${rot}deg)`;
+        }
+
+        polaroids.forEach(p => {
+            applyPolaroidTransform(p);
+            let isDrag = false, moved = false, startX = 0, startY = 0, initX = 0, initY = 0;
+
+            p.addEventListener('pointerdown', (e) => {
+                isDrag = true;
+                moved = false;
+                p.style.zIndex = ++topZ;
+                startX = e.clientX;
+                startY = e.clientY;
+                initX = Number(p.dataset.x || 0);
+                initY = Number(p.dataset.y || 0);
+                p.setPointerCapture(e.pointerId);
+            });
+
+            p.addEventListener('pointermove', (e) => {
+                if (!isDrag) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+                const factor = window.innerWidth < 640 ? 1 / 0.32 : 1;
+                p.dataset.x = initX + dx * factor;
+                p.dataset.y = initY + dy;
+                applyPolaroidTransform(p);
+            });
+
+            p.addEventListener('pointerup', () => {
+                if (isDrag && !moved) {
+                    p.classList.toggle('flipped');
+                }
+                isDrag = false;
+            });
+            p.addEventListener('pointercancel', () => { isDrag = false; });
+        });
+
+        window.addEventListener('resize', () => polaroids.forEach(applyPolaroidTransform));
+
+        /* =========================================================
+         * 7. CARTA SECRETA (Sello de cera + Typewriter)
+         * ========================================================= */
+        const waxSealBtn = document.getElementById('wax-seal-btn');
+        const letterLock = document.getElementById('letter-lock');
+        const letterReveal = document.getElementById('letter-reveal');
+        const typewriterBody = document.getElementById('typewriter-body');
+        const letterSignature = document.getElementById('letter-signature');
+
+        const letterParagraphs = [
+            "Hice este disco pensando en ti, en cada momento que hemos compartido y en todas esas canciones que, sin darte cuenta, se convirtieron en nuestra banda sonora.",
+            "Si escaneaste el código QR del CD físico y llegaste hasta aquí, quiero que sepas que cada pista del 01 al 19 tiene un pedacito de lo que siento por ti: desde la nostalgia de inarow62 hasta las ganas de estar siempre hablando de ti.",
+            "Reproduce este mixtape cada vez que quieras recordar lo mucho que te quiero. Gracias por hacer que los días simples se sientan como una película en 35mm."
+        ];
+
+        function spawnSparkles(originEl) {
+            const rect = originEl.getBoundingClientRect();
+            const parentRect = originEl.closest('section').getBoundingClientRect();
+            const cx = rect.left - parentRect.left + rect.width / 2;
+            const cy = rect.top - parentRect.top + rect.height / 2;
+
+            for (let i = 0; i < 16; i++) {
+                const s = document.createElement('span');
+                s.className = 'sparkle';
+                const angle = (Math.PI * 2 * i) / 16;
+                const dist = 45 + Math.random() * 65;
+                s.style.left = `${cx}px`;
+                s.style.top = `${cy}px`;
+                s.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+                s.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+                originEl.closest('section').appendChild(s);
+                setTimeout(() => s.remove(), 1100);
+            }
+        }
+
+        function typeLetter() {
+            let pIdx = 0, cIdx = 0;
+            let currentP = document.createElement('p');
+            typewriterBody.appendChild(currentP);
+
+            const interval = setInterval(() => {
+                const text = letterParagraphs[pIdx];
+                if (cIdx < text.length) {
+                    currentP.textContent += text[cIdx++];
+                } else {
+                    pIdx++;
+                    cIdx = 0;
+                    if (pIdx < letterParagraphs.length) {
+                        currentP = document.createElement('p');
+                        typewriterBody.appendChild(currentP);
+                    } else {
+                        clearInterval(interval);
+                        letterSignature.classList.remove('opacity-0');
+                    }
+                }
+            }, 22);
+        }
+
+        waxSealBtn.addEventListener('click', () => {
+            spawnSparkles(waxSealBtn);
+            letterLock.style.display = 'none';
+            letterReveal.classList.remove('hidden');
+            typeLetter();
+        });
+
+        // Inicializar
+        selectTrack(0, false);
+        bindHoverCursor();
+    </script>
+</body>
+</html>
