@@ -989,8 +989,17 @@ const spotify = {
     "20": "https://open.spotify.com/track/0nsIevK1SeDfZzDOi6Si75?si=GfBlUfmaTPmy2vrVmmA5HQ&utm_source=copy-link&rowId=54b19c74d35b3a26", // CRUSH.
     "21": "https://open.spotify.com/track/4k5UZm89ZX0YAHUp55zpt9?si=PgU7US3FSmuJRCKP6uvuug&utm_source=copy-link&rowId=d92ca6b8f07512f7", // WE FT. CEELO GREEN.
 };
-
 rowsEl.addEventListener('click', (e) => {
+    const row = e.target.closest('.track-row');
+    if (!row) return;
+    const titulo = row.querySelector('h3').textContent.trim();
+    const t = tracks.find(t => t.title === titulo);
+    const link = spotify[t.num];
+    if (link) {
+        e.stopPropagation();
+        setPlaying(false);
+        window.open(link, '_blank');
+    }
 }, true);
 </script>
 </body>
